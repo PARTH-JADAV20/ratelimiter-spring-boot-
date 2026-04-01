@@ -1,0 +1,33 @@
+spring:
+  application:
+    name: limitless-backend
+  
+  datasource:
+    url: jdbc:mysql://localhost:3306/ratelimiter?createDatabaseIfNotExist=true&useSSL=false&allowPublicKeyRetrieval=true
+    username: root
+    password: Parth@2004
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+        dialect: org.hibernate.dialect.MySQL8Dialect
+
+  data:
+    redis:
+      host: localhost
+      port: 6379
+
+app:
+  jwt:
+    secret: 404E635266556A586E3272357538782F413F4428472B4B6250645367566B5970
+    expiration-ms: 86400000 # 24 hours
+
+logging:
+  level:
+    com.limitless: DEBUG
+    org.springframework.security: INFO
